@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  h2:
+    console:
+      enabled: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+smarttraffic:
+  # idempotenti; attivabili con SMARTTRAFFIC_DATI_DEMO=true
+  dati-demo: ${SMARTTRAFFIC_DATI_DEMO:false}
+  monitoraggio:
+    abilitato: ${SMARTTRAFFIC_MONITORAGGIO:false}
+    intervallo-ms: ${SMARTTRAFFIC_MONITORAGGIO_MS:30000}
+  sensori:
+    chiave-api: ${SENSORI_API_KEY:}
+  sicurezza:
+    jwt-segreto: ${JWT_SEGRETO}   # obbligatorio, min 32 caratteri
+  cors:
+    origini-consentite: ${CORS_ORIGINI:http://localhost:5173}

@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: smarttraffic
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+
+server:
+  shutdown: graceful
+  # dietro proxy (nginx/ngrok) legge X-Forwarded-* (backend non esposto direttamente)
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+# OpenAPI spenta di default, attiva solo in dev
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+smarttraffic:
+  sensori:
+    chiave-api: ${SENSORI_API_KEY:}
+    # rapporto velocità media / limite (0 < rallentato < regolare <= 1)
+    soglia-regolare: ${SENSORI_SOGLIA_REGOLARE:0.70}
+    soglia-rallentato: ${SENSORI_SOGLIA_RALLENTATO:0.40}
+  sicurezza:
+    bcrypt-costo: ${SMARTTRAFFIC_BCRYPT_COSTO:10}
+    # HS256, min 32 caratteri (obbligatorio in prod)
+    jwt-segreto: ${JWT_SEGRETO:}
+    jwt-durata-minuti: ${JWT_DURATA_MINUTI:60}
+    # solo per utenti demo 1-4 con dati-demo=true
+    password-demo: ${SMARTTRAFFIC_PASSWORD_DEMO:demo1234}
+  osm:
+    modo: ${SMARTTRAFFIC_OSM_MODO:simulato}
+    overpass-url: ${SMARTTRAFFIC_OSM_OVERPASS_URL:https://overpass-api.de/api/interpreter}
+    timeout-secondi: ${SMARTTRAFFIC_OSM_TIMEOUT:30}
+  cors:
+    # separate da virgola; ammessi wildcard sul sottodominio (es. https://*.ngrok-free.app), mai "*" da solo
+    origini-consentite: http://localhost:5173,http://localhost:3000,http://localhost,capacitor://localhost,ionic://localhost

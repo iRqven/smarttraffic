@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smarttraffic;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: true
+
+# /swagger-ui/index.html e /v3/api-docs
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+smarttraffic:
+  dati-demo: true
+  monitoraggio:
+    abilitato: false
+    intervallo-ms: 30000
+  sicurezza:
+    jwt-segreto: segreto-jwt-solo-sviluppo-0123456789-abcdef
+  sensori:
+    chiave-api: chiave-sensori-demo   # solo sviluppo; deve coincidere con SENSORI_API_KEY dello script

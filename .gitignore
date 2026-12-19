@@ -1,0 +1,17 @@
+target/
+out/
+*.class
+.idea/
+*.iml
+.vscode/
+
+# Segreti e ambiente locale: non vanno mai nel repository (si versiona solo .env.example)
+.env
+*.log
+backend.pid
+
+# Dipendenze e build del frontend / sistema operativo
+node_modules/
+dist/
+.DS_Store
+Thumbs.db

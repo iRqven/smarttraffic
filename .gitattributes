@@ -1,0 +1,14 @@
+# Fine riga uniforme (LF) su Windows/Mac/Linux: evita diff "fantasma"
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# File binari: mai toccati da Git
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.jar binary
